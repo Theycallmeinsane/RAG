@@ -22,6 +22,10 @@ class FileExtractor:
             for para in doc.paragraphs:
                 text += para.text + '\n'
             return text
+        
+    
+        
+    
             
 
 

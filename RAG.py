@@ -4,22 +4,18 @@ from langchain.tools import tool
 from langchain_community.retrievers import BM25Retriever
 from llm import LLM
 from vectorstore import VectorStore
+from chunker import Chunker
 
 class RAG:
     def __init__(self, llm, client_name):
         self.llm = LLM(model_name=llm)
         self.vector_store = VectorStore(client_name)
         self.retriever = BM25Retriever(vectorstore=self.vector_store)
+        self.chunker = Chunker(type="recursive", chunk_size=1000, chunk_overlap=200)
 
-    def generate_response(self, query: str) -> str:
-        relevant_docs = self.retriever.get_relevant_documents(query)
-        context = "\n".join([doc.page_content for doc in relevant_docs])
+    
+    
 
-        system_message = SystemMessage(content="You are a helpful assistant.")
-        human_message = HumanMessage(content=f"Context: {context}\n\nQuestion: {query}")
-
-        messages = [system_message, human_message]
-        response = self.llm.generate(messages)
-        return response.content
+        
 
     
